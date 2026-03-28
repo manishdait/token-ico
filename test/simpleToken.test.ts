@@ -5,7 +5,8 @@ import { SimpleToken__factory } from "../types/ethers-contracts/index.js";
 import { assert, expect } from "chai";
 
 describe('SimpleToken', async () => {
-  const initialTokenSupply = 100000000000000n;
+  const initialTokenSupply = 1000000n;
+  
   let signers: HardhatEthersSigner[];
   let contract: SimpleToken;
 
@@ -138,6 +139,6 @@ describe('SimpleToken', async () => {
 
       const allowance = await contract.allowance(from, spender);
       assert.equal(allowance, 0n);
-    })
-  })
+    });
+  });
 });

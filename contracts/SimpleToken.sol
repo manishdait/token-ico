@@ -4,7 +4,6 @@ pragma solidity ^0.8;
 contract SimpleToken {
     string public constant name = "Simple Token";
     string public constant symbol = "SIMP";
-    uint8 public constant decimals = 8;
 
     uint256 public totalSupply;
 
