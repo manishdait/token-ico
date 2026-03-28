@@ -6,6 +6,7 @@ const { ethers } = await network.connect({network: "hardhat"});
 async function main() {
   const tokenPrice = parseEther("0.01");
   const initialTokenSupply = 1000000n;
+  const provisionTokens = 750000n;
 
   const tokenContractFactory = await ethers.getContractFactory('SimpleToken');
   const tokenContract = await tokenContractFactory.deploy(initialTokenSupply);
@@ -18,6 +19,9 @@ async function main() {
   const saleAddress = await saleContract.getAddress();
 
   console.log(`Token Sale contract deploy at: ${saleAddress}`);
+
+  await tokenContract.transfer(saleAddress, provisionTokens);
+  console.log("Tokens provision to sales contract...");
 }
 
 main().then(() => {
