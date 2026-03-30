@@ -1,5 +1,8 @@
 import hardhatToolboxMochaEthersPlugin from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
 import { defineConfig } from "hardhat/config";
+import * as dotenv from "dotenv";
+
+dotenv.config();
 
 export default defineConfig({
   plugins: [hardhatToolboxMochaEthersPlugin],
@@ -12,6 +15,11 @@ export default defineConfig({
       url: "http://127.0.0.1:8545",
       chainId: 31337,
       chainType: 'generic'
+    },
+    sepolia: {
+      type: "http",
+      url: process.env.SEPOLIA_RPC_URL!,
+      accounts: [process.env.PRIVATE_KEY!]
     }
   },
 });
