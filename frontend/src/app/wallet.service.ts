@@ -1,6 +1,7 @@
 import { Injectable, signal } from "@angular/core";
 import { BrowserProvider, JsonRpcSigner } from "ethers";
 import { ContractService } from "./contract.service";
+import { environment } from "../environments/environment";
 
 declare global {
   interface Window {
@@ -71,6 +72,39 @@ export class WalletService {
       this.tokenBalance.set(balance.toString());
     }
   }
+
+  async addTokenToMetaMask() {
+  if (!this.hasWallet) {
+    this.installMetamask.set(true);
+    return;
+  }
+
+  const tokenAddress = environment.TOKEN_CONTRACT_ID; // TODO: replace
+  const tokenSymbol = "SIMP";
+  const tokenDecimals = 0;
+
+  try {
+    const wasAdded = await window.ethereum.request({
+      method: 'wallet_watchAsset',
+      params: {
+        type: 'ERC20',
+        options: {
+          address: tokenAddress,
+          symbol: tokenSymbol,
+          decimals: tokenDecimals,
+        },
+      },
+    });
+
+    if (wasAdded) {
+      alert("Token has added to wallet");
+    } else {
+      console.log("User rejected");
+    }
+  } catch (err) {
+    console.error(err);
+  }
+}
 
   get provider(): BrowserProvider | null {
     return this.browserProvider;

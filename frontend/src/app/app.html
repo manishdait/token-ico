@@ -80,6 +80,13 @@
 
   @if (walletAddress() !== null) {
     <p class="text-white/70 text-center">Your Balance: <span class="text-purple-300 font-semibold">{{ tokenBalance() + ' SIMP' }}</span></p>
+    
+    <button 
+      class="px-5 py-2 text-sm bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition font-bold" 
+      (click)="addToken()"
+    >
+      Add SIMP to MetaMask
+    </button>
   }
 </div>
 

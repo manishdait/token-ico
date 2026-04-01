@@ -39,7 +39,7 @@ export class ContractService {
 
   async getContractTokenBalance() {
     try {
-      return await this.tokenContract.balanceOf("0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512");
+      return await this.tokenContract.balanceOf(environment.TOKEN_SALE_CONTRACT_ID);
     } catch (err) {
       throw err;
     }

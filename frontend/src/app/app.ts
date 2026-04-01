@@ -49,6 +49,8 @@ export class App {
       this.processing.set(false);
 
       amountInput.value = '';
+
+      alert(`Success buying ${amountInput.value} SIMP.`);
     } catch (err) {
       console.error(err);
     }
@@ -60,8 +62,10 @@ export class App {
       const sold = await this.contract.getTokenSold();
 
       const total = tokenBalance + sold;
-      const percentage = (parseInt(sold.toString())/ parseInt(total.toString())) * 100;
-    
+      let percentage = (parseInt(sold.toString())/ parseInt(total.toString())) * 100;
+
+      if (isNaN(percentage)) percentage = 0;
+
       const formatted = percentage.toFixed(1);
       this.progress.set(formatted);
     } catch (err) {
@@ -86,6 +90,14 @@ export class App {
       this.cost.set(cost);
     } else {
       this.cost.set(0);
+    }
+  }
+
+  async addToken() {
+    try {
+      await this.wallet.addTokenToMetaMask()
+    } catch (err) {
+      console.error(err);
     }
   }
 }
