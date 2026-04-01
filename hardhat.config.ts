@@ -4,6 +4,15 @@ import * as dotenv from "dotenv";
 
 dotenv.config();
 
+const sepoliaConfig =
+  process.env.SEPOLIA_RPC_URL && process.env.SEPOLIA_PRIVATE_KEY
+    ? {
+        type: "http" as const,
+        url: process.env.SEPOLIA_RPC_URL,
+        accounts: [process.env.SEPOLIA_PRIVATE_KEY],
+      }
+    : undefined;
+
 export default defineConfig({
   plugins: [hardhatToolboxMochaEthersPlugin],
   solidity: {
@@ -16,10 +25,6 @@ export default defineConfig({
       chainId: 31337,
       chainType: 'generic'
     },
-    sepolia: {
-      type: "http",
-      url: process.env.SEPOLIA_RPC_URL!,
-      accounts: [process.env.PRIVATE_KEY!]
-    }
+    ...(sepoliaConfig && { sepolia: sepoliaConfig }),
   },
 });

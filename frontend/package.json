@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "contract:types": "cd .. && bun install && bun compile",
+    "build:production": "bun contract:types && ng build --configuration production"
   },
   "prettier": {
     "printWidth": 100,

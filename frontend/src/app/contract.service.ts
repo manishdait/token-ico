@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { SimpleToken, SimpleTokenSale, SimpleTokenSale__factory, SimpleToken__factory } from "../../../types/ethers-contracts/index";
+import { SimpleToken, SimpleTokenSale, SimpleTokenSale__factory, SimpleToken__factory } from "./types/index";
 import { ContractTransactionResponse, JsonRpcProvider, JsonRpcSigner } from "ethers";
 import { environment } from "../environments/environment";
 

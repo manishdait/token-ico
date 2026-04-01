@@ -52,6 +52,7 @@
 
 # Typechain output
 /types
+/frontend/src/app/types
 
 # Hardhat coverage reports
 /coverage
