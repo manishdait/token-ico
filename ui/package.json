@@ -9,7 +9,7 @@
     "test": "ng test",
     "format": "prettier --write \"src/**/*.{ts,html,scss,css,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss,css,json}\"",
-    "generate:types": "npx typechain --target ethers-v6 --out-dir src/app/core/types '../contracts/out/TokenIco.sol/*.json' '../contracts/out/SimpleToken.sol/*.json'"
+    "generate:types": "cd ../contracts && forge build && cd ../ui && npx typechain --target ethers-v6 --out-dir src/app/core/types '../contracts/out/TokenIco.sol/*.json' '../contracts/out/SimpleToken.sol/*.json'"
   },
   "private": true,
   "packageManager": "npm@11.21.3",

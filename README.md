@@ -87,6 +87,7 @@ export const environment = {
 ### 6. Run the Angular application
 ```
 cd ui
+npm run generate:types
 ng serve
 ```
 
