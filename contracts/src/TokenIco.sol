@@ -13,7 +13,6 @@ contract TokenICO {
     IERC20 token;
     bool paused;
 
-
     constructor(IERC20 _token, uint256 _tokenPrice) {
         owner = msg.sender;
         token = _token;
@@ -35,7 +34,6 @@ contract TokenICO {
     }
 
     function buy(uint256 _numberOfTokens) external payable requireNotPause {
-
         uint256 availableTokens = token.balanceOf(address(this));
 
         require(availableTokens >= _numberOfTokens, "Insufficent tokens");
