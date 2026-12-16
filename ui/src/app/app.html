@@ -1,0 +1,55 @@
+<header class="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur">
+  <app-menubar
+    [tokenName]="tokenName()"
+    [walletAddress]="walletAddress()"
+    (onConnect)="connect()"
+  />
+</header>
+
+<main>
+  <section id="sale" class="border-b border-line py-16">
+    <div class="mx-auto grid max-w-6xl items-start gap-14 px-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <app-hero
+        [tokenName]="tokenName()"
+        [tokenSymbol]="tokenSymbol()"
+        [totalSupply]="totalSupply()"
+        [allocation]="allocation()"
+        [tokenPrice]="priceWei()"
+        [loading]="loading()"
+      />
+
+      <app-buy-card
+        [tokenName]="tokenName()"
+        [tokenSymbol]="tokenSymbol()"
+        [tokenBalance]="tokenBalance()"
+        [tokenPrice]="priceWei()"
+        [totalSupply]="totalSupply()"
+        [allocation]="allocation()"
+        [sold]="sold()"
+        [remaining]="remaining()"
+        [walletAddress]="walletAddress()"
+        [installMetamask]="installMetamask()"
+        [loading]="loading()"
+        [loadError]="loadError()"
+        [busy]="busy()"
+        [status]="status()"
+        (connectEvent)="connect()"
+        (loadSaleEvent)="loadSale()"
+        (onBusyChange)="busy.set($event)"
+        (onSatatusChange)="status.set($event)"
+      />
+    </div>
+  </section>
+
+  <section id="how" class="border-b border-line py-20">
+    <app-steps [tokenSymbol]="tokenSymbol()" />
+  </section>
+
+  <section id="contracts" class="border-b border-line py-20">
+    <app-feed [tokenName]="tokenName()" [tokenSymbol]="tokenSymbol()" [feed]="feed()" />
+  </section>
+</main>
+
+<footer class="py-9 pb-12 text-[13px] text-ink-3">
+  <app-footer [tokenName]="tokenName()" />
+</footer>

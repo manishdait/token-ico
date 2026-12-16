@@ -1,0 +1,38 @@
+<div>
+  <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-3">ERC-20 · Token sale</span>
+  <h1 class="mt-4 mb-5 text-[clamp(44px,6.4vw,84px)] font-bold leading-[0.95] tracking-[-0.035em]">
+    One price.<br />Every token.<br /><em class="not-italic text-accent">{{ tokenSymbol() }}.</em>
+  </h1>
+
+  <p class="max-w-[46ch] text-lg text-ink-2">
+    {{ tokenName() }} is a demo token sold at a fixed rate straight from the sale contract. Connect
+    your wallet, pick how many tokens you want, and pay the exact amount in ETH.
+  </p>
+
+  <div class="mt-10 grid border-t border-ink sm:grid-cols-3">
+    <div class="pt-4 sm:pr-4">
+      <div class="font-mono text-[22px] font-semibold tracking-tight">
+        {{ loading() ? '—' : eth(tokenPrice()) }}
+      </div>
+      <div class="text-[13px] text-ink-3">Price per {{ tokenSymbol() }}</div>
+    </div>
+
+    <div
+      class="pt-4 max-sm:mt-4 max-sm:border-t max-sm:border-line sm:border-l sm:border-line sm:px-4"
+    >
+      <div class="font-mono text-[22px] font-semibold tracking-tight">
+        {{ loading() ? '—' : simp(totalSupply()) }}
+      </div>
+      <div class="text-[13px] text-ink-3">Total supply</div>
+    </div>
+
+    <div
+      class="pt-4 max-sm:mt-4 max-sm:border-t max-sm:border-line sm:border-l sm:border-line sm:pl-4"
+    >
+      <div class="font-mono text-[22px] font-semibold tracking-tight">
+        {{ loading() ? '—' : simp(allocation()) }}
+      </div>
+      <div class="text-[13px] text-ink-3">Available in sale</div>
+    </div>
+  </div>
+</div>

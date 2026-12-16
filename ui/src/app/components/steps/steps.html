@@ -1,0 +1,27 @@
+<div class="mx-auto max-w-6xl px-6">
+  <div class="mb-10 grid items-end gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
+    <div>
+      <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-3"
+        >01 - How it works</span
+      >
+      <h2 class="mt-2.5 text-[clamp(30px,3.6vw,44px)] font-bold leading-[1.05] tracking-tight">
+        Four steps, one transaction
+      </h2>
+    </div>
+
+    <p class="max-w-[52ch] text-ink-2">
+      There's no vesting or claim step. Tokens arrive in your wallet in the same transaction that
+      takes your ETH.
+    </p>
+  </div>
+
+  <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+    @for (s of steps(); track s.n) {
+      <div class="border-t border-ink pt-5">
+        <div class="font-mono text-[13px] font-semibold text-accent">{{ s.n }}</div>
+        <h3 class="mt-2.5 mb-2 text-[19px] font-bold tracking-tight">{{ s.title }}</h3>
+        <p class="text-sm text-ink-2">{{ s.body }}</p>
+      </div>
+    }
+  </div>
+</div>

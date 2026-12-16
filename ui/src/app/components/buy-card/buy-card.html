@@ -1,0 +1,167 @@
+<div
+  class="w-full min-w-0 max-w-full overflow-hidden rounded-[14px] border border-line bg-white p-4 shadow-card sm:p-6"
+>
+  <div class="mb-5 flex items-baseline justify-between">
+    <h2 class="text-xl font-bold tracking-tight">Buy {{ tokenSymbol() }}</h2>
+    @if (loading()) {
+      <span
+        class="rounded-full border border-line bg-paper-2 px-2 py-0.5 font-mono text-[11px] text-ink-2"
+        >Loading</span
+      >
+    } @else if (loadError()) {
+      <span
+        class="rounded-full border border-err/30 bg-err/10 px-2 py-0.5 font-mono text-[11px] text-err"
+        >Offline</span
+      >
+    } @else if (soldOut()) {
+      <span
+        class="rounded-full border border-err/30 bg-err/10 px-2 py-0.5 font-mono text-[11px] text-err"
+        >Sold out</span
+      >
+    } @else {
+      <span
+        class="rounded-full border border-ok/30 bg-ok/10 px-2 py-0.5 font-mono text-[11px] text-ok"
+        >● Live</span
+      >
+    }
+  </div>
+
+  <div class="mb-6">
+    <div class="mb-2 flex justify-between font-mono text-[13px]">
+      <span
+        ><b class="font-semibold">{{ fmt(sold()) }}</b> sold</span
+      >
+      <span>{{ progress().toFixed(progress() < 10 ? 2 : 1) }}%</span>
+    </div>
+
+    <div class="h-2.5 overflow-hidden rounded-full bg-paper-2">
+      <div
+        class="h-full rounded-full bg-accent transition-[width] duration-700 ease-out"
+        [style.width.%]="progress()"
+      ></div>
+    </div>
+
+    <div class="mt-1.5 flex justify-between text-xs text-ink-3">
+      <span
+        ><span class="font-mono">{{ simpInt(remaining()) }}</span> remaining</span
+      >
+      <span
+        >of <span class="font-mono">{{ simpInt(allocation()) }}</span></span
+      >
+    </div>
+  </div>
+
+  <label for="qty" class="mb-2 block text-[13px] text-ink-2">Number of tokens</label>
+
+  <div
+    class="flex w-full min-w-0 items-center overflow-hidden rounded-xl border border-line bg-paper focus-within:border-ink"
+  >
+    <button
+      type="button"
+      aria-label="Decrease"
+      (click)="step(-1)"
+      class="h-14 w-12 cursor-pointer text-[22px] text-ink-2 hover:bg-paper-2 hover:text-ink"
+    >
+      -
+    </button>
+
+    <input
+      id="qty"
+      type="number"
+      min="1"
+      step="1"
+      inputmode="numeric"
+      [value]="amount()"
+      (input)="onAmountInput($event)"
+      class="h-14 w-0 min-w-0 flex-1 bg-transparent text-center font-mono text-xl font-semibold outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+    />
+
+    <button
+      type="button"
+      aria-label="Increase"
+      (click)="step(1)"
+      class="h-14 w-12 cursor-pointer text-[22px] text-ink-2 hover:bg-paper-2 hover:text-ink"
+    >
+      +
+    </button>
+  </div>
+
+  <div class="mt-2.5 flex gap-2">
+    @for (q of quickAmounts; track q) {
+      <button
+        type="button"
+        (click)="setAmount(q)"
+        class="flex-1 cursor-pointer rounded-lg border border-line bg-white py-1.5 font-mono text-xs text-ink-2 hover:border-ink hover:text-ink"
+      >
+        {{ fmt(q) }}
+      </button>
+    }
+  </div>
+
+  <div class="my-5 border-t border-dashed border-line pt-3.5">
+    <div class="flex justify-between py-1 text-sm text-ink-2">
+      <span>Price</span><span class="font-mono text-ink">{{ eth(tokenPrice()) }}</span>
+    </div>
+
+    <div class="flex justify-between py-1 text-sm text-ink-2">
+      <span>Your {{ tokenSymbol() }} balance</span>
+      <span class="font-mono text-ink">
+        @if (walletAddress()) {
+          {{ simp(tokenBalance()) }}
+        } @else {
+          —
+        }
+      </span>
+    </div>
+
+    <div class="flex justify-between pt-2.5 font-medium">
+      <span>You pay</span>
+      <span class="font-mono text-lg font-semibold">{{ hasQty() ? eth(cost()) : '—' }}</span>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    [disabled]="buyDisabled()"
+    (click)="buy()"
+    class="w-full cursor-pointer rounded-xl bg-accent py-4 text-base font-medium text-white transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0"
+  >
+    {{ buyLabel() }}
+  </button>
+
+  <div
+    class="mt-3 min-h-5 text-center text-[13px]"
+    [class]="
+      loadError() || status()?.kind === 'err'
+        ? 'text-err'
+        : status()?.kind === 'ok'
+          ? 'text-ok'
+          : 'text-ink-2'
+    "
+  >
+    @if (loadError()) {
+      {{ loadError() }}
+    } @else if (status()) {
+      {{ status()!.text }}
+      @if (installMetamask()) {
+        <a
+          href="https://metamask.io/download/"
+          target="_blank"
+          rel="noopener"
+          class="ml-1 underline"
+          >Get MetaMask</a
+        >
+      }
+    }
+  </div>
+
+  @if (walletAddress()) {
+    <button
+      type="button"
+      (click)="addToWallet()"
+      class="mx-auto mt-1.5 block cursor-pointer font-mono text-xs text-ink-3 underline hover:text-ink"
+    >
+      Add {{ tokenSymbol() }} to MetaMask
+    </button>
+  }
+</div>
