@@ -3,7 +3,6 @@ A full-stack Web3 project implementing a Token + ICO (Initial Coin Offering) wit
 
 ## Overview
 This project demonstrates how to build a decentralized application (dApp) where users can:
-
 - Connect their wallet
 - Buy tokens using ETH
 - Interact with smart contracts through a web UI
