@@ -159,4 +159,8 @@ export class BuyCard {
   simpInt(value: bigint): string {
     return toSimp(value);
   }
+
+  formatSimp(value: bigint): string {
+    return this.fmt(formatUnits(value, 18));
+  }
 }
