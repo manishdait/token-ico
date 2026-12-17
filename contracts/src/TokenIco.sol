@@ -35,7 +35,7 @@ contract TokenICO {
 
     function buy(uint256 _numberOfTokens) external payable requireNotPause {
         uint256 availableTokens = token.balanceOf(address(this));
-        uint256 requiredTokens = _numberOfTokens * (10 ** 18); 
+        uint256 requiredTokens = _numberOfTokens * (10 ** 18);
 
         require(availableTokens >= requiredTokens, "Insufficent tokens");
         require(msg.value == totalPrice(_numberOfTokens), "Invalid ETH value");
