@@ -2,6 +2,7 @@ import { Component, computed, inject, input, output, signal } from '@angular/cor
 import { WalletService } from '../../services/wallet';
 import { ContractService } from '../../services/contract';
 import { Busy, shortAddress, Status, toEth, toSimp } from '../../shared';
+import { formatUnits } from 'ethers';
 
 @Component({
   imports: [],
