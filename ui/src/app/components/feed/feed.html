@@ -28,9 +28,7 @@
             [class.animate-flash]="s.fresh"
           >
             <span class="font-mono text-ink-2">{{ short(s.buyer) }}</span>
-            <span class="font-mono font-semibold"
-              >{{ simp(s.numberOfTokens) }}</span
-            >
+            <span class="font-mono font-semibold">{{ simp(s.numberOfTokens) }}</span>
             <span class="min-w-16 text-right text-xs text-ink-3">
               {{ s.fresh ? 'just now' : s.blockNumber !== null ? '#' + s.blockNumber : '' }}
             </span>

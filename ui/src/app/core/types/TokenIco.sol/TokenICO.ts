@@ -13,7 +13,7 @@ import type {
   ContractRunner,
   ContractMethod,
   Listener,
-} from "ethers";
+} from 'ethers';
 import type {
   TypedContractEvent,
   TypedDeferredTopicFilter,
@@ -21,29 +21,26 @@ import type {
   TypedLogDescription,
   TypedListener,
   TypedContractMethod,
-} from "../common";
+} from '../common';
 
 export interface TokenICOInterface extends Interface {
   getFunction(
-    nameOrSignature: "buy" | "endSale" | "owner" | "tokenPrice" | "tokenSold"
+    nameOrSignature: 'buy' | 'endSale' | 'owner' | 'tokenPrice' | 'tokenSold',
   ): FunctionFragment;
 
-  getEvent(nameOrSignatureOrTopic: "Sell"): EventFragment;
+  getEvent(nameOrSignatureOrTopic: 'Sell'): EventFragment;
 
-  encodeFunctionData(functionFragment: "buy", values: [BigNumberish]): string;
-  encodeFunctionData(functionFragment: "endSale", values?: undefined): string;
-  encodeFunctionData(functionFragment: "owner", values?: undefined): string;
-  encodeFunctionData(
-    functionFragment: "tokenPrice",
-    values?: undefined
-  ): string;
-  encodeFunctionData(functionFragment: "tokenSold", values?: undefined): string;
+  encodeFunctionData(functionFragment: 'buy', values: [BigNumberish]): string;
+  encodeFunctionData(functionFragment: 'endSale', values?: undefined): string;
+  encodeFunctionData(functionFragment: 'owner', values?: undefined): string;
+  encodeFunctionData(functionFragment: 'tokenPrice', values?: undefined): string;
+  encodeFunctionData(functionFragment: 'tokenSold', values?: undefined): string;
 
-  decodeFunctionResult(functionFragment: "buy", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "endSale", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "owner", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "tokenPrice", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "tokenSold", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'buy', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'endSale', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'owner', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'tokenPrice', data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: 'tokenSold', data: BytesLike): Result;
 }
 
 export namespace SellEvent {
@@ -68,88 +65,68 @@ export interface TokenICO extends BaseContract {
   queryFilter<TCEvent extends TypedContractEvent>(
     event: TCEvent,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
   queryFilter<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
     fromBlockOrBlockhash?: string | number | undefined,
-    toBlock?: string | number | undefined
+    toBlock?: string | number | undefined,
   ): Promise<Array<TypedEventLog<TCEvent>>>;
 
   on<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   on<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   once<TCEvent extends TypedContractEvent>(
     event: TCEvent,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
   once<TCEvent extends TypedContractEvent>(
     filter: TypedDeferredTopicFilter<TCEvent>,
-    listener: TypedListener<TCEvent>
+    listener: TypedListener<TCEvent>,
   ): Promise<this>;
 
   listeners<TCEvent extends TypedContractEvent>(
-    event: TCEvent
+    event: TCEvent,
   ): Promise<Array<TypedListener<TCEvent>>>;
   listeners(eventName?: string): Promise<Array<Listener>>;
-  removeAllListeners<TCEvent extends TypedContractEvent>(
-    event?: TCEvent
-  ): Promise<this>;
+  removeAllListeners<TCEvent extends TypedContractEvent>(event?: TCEvent): Promise<this>;
 
-  buy: TypedContractMethod<[_numberOfTokens: BigNumberish], [void], "payable">;
+  buy: TypedContractMethod<[_numberOfTokens: BigNumberish], [void], 'payable'>;
 
-  endSale: TypedContractMethod<[], [void], "nonpayable">;
+  endSale: TypedContractMethod<[], [void], 'nonpayable'>;
 
-  owner: TypedContractMethod<[], [string], "view">;
+  owner: TypedContractMethod<[], [string], 'view'>;
 
-  tokenPrice: TypedContractMethod<[], [bigint], "view">;
+  tokenPrice: TypedContractMethod<[], [bigint], 'view'>;
 
-  tokenSold: TypedContractMethod<[], [bigint], "view">;
+  tokenSold: TypedContractMethod<[], [bigint], 'view'>;
 
-  getFunction<T extends ContractMethod = ContractMethod>(
-    key: string | FunctionFragment
-  ): T;
+  getFunction<T extends ContractMethod = ContractMethod>(key: string | FunctionFragment): T;
 
   getFunction(
-    nameOrSignature: "buy"
-  ): TypedContractMethod<[_numberOfTokens: BigNumberish], [void], "payable">;
-  getFunction(
-    nameOrSignature: "endSale"
-  ): TypedContractMethod<[], [void], "nonpayable">;
-  getFunction(
-    nameOrSignature: "owner"
-  ): TypedContractMethod<[], [string], "view">;
-  getFunction(
-    nameOrSignature: "tokenPrice"
-  ): TypedContractMethod<[], [bigint], "view">;
-  getFunction(
-    nameOrSignature: "tokenSold"
-  ): TypedContractMethod<[], [bigint], "view">;
+    nameOrSignature: 'buy',
+  ): TypedContractMethod<[_numberOfTokens: BigNumberish], [void], 'payable'>;
+  getFunction(nameOrSignature: 'endSale'): TypedContractMethod<[], [void], 'nonpayable'>;
+  getFunction(nameOrSignature: 'owner'): TypedContractMethod<[], [string], 'view'>;
+  getFunction(nameOrSignature: 'tokenPrice'): TypedContractMethod<[], [bigint], 'view'>;
+  getFunction(nameOrSignature: 'tokenSold'): TypedContractMethod<[], [bigint], 'view'>;
 
   getEvent(
-    key: "Sell"
-  ): TypedContractEvent<
-    SellEvent.InputTuple,
-    SellEvent.OutputTuple,
-    SellEvent.OutputObject
-  >;
+    key: 'Sell',
+  ): TypedContractEvent<SellEvent.InputTuple, SellEvent.OutputTuple, SellEvent.OutputObject>;
 
   filters: {
-    "Sell(address,uint256)": TypedContractEvent<
+    'Sell(address,uint256)': TypedContractEvent<
       SellEvent.InputTuple,
       SellEvent.OutputTuple,
       SellEvent.OutputObject
     >;
-    Sell: TypedContractEvent<
-      SellEvent.InputTuple,
-      SellEvent.OutputTuple,
-      SellEvent.OutputObject
-    >;
+    Sell: TypedContractEvent<SellEvent.InputTuple, SellEvent.OutputTuple, SellEvent.OutputObject>;
   };
 }

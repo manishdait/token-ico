@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 import { ContractTransactionResponse, JsonRpcProvider, JsonRpcSigner } from 'ethers';
-import { SimpleToken__factory } from '../generated/types/factories/SimpleToken.sol/SimpleToken__factory';
+import { SimpleToken__factory } from '../generated/types/factories/SimpleToken__factory';
 import { environment } from '../../environments/environment';
 import { SimpleToken, TokenICO, TokenICO__factory } from '../generated/types';
 

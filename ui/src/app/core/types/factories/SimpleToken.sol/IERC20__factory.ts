@@ -2,129 +2,129 @@
 /* tslint:disable */
 /* eslint-disable */
 
-import { Contract, Interface, type ContractRunner } from "ethers";
-import type { IERC20, IERC20Interface } from "../../SimpleToken.sol/IERC20";
+import { Contract, Interface, type ContractRunner } from 'ethers';
+import type { IERC20, IERC20Interface } from '../../SimpleToken.sol/IERC20';
 
 const _abi = [
   {
-    type: "function",
-    name: "allowance",
+    type: 'function',
+    name: 'allowance',
     inputs: [
       {
-        name: "_owner",
-        type: "address",
-        internalType: "address",
+        name: '_owner',
+        type: 'address',
+        internalType: 'address',
       },
       {
-        name: "_spender",
-        type: "address",
-        internalType: "address",
+        name: '_spender',
+        type: 'address',
+        internalType: 'address',
       },
     ],
     outputs: [
       {
-        name: "remaining",
-        type: "uint256",
-        internalType: "uint256",
+        name: 'remaining',
+        type: 'uint256',
+        internalType: 'uint256',
       },
     ],
-    stateMutability: "view",
+    stateMutability: 'view',
   },
   {
-    type: "function",
-    name: "approve",
+    type: 'function',
+    name: 'approve',
     inputs: [
       {
-        name: "_spender",
-        type: "address",
-        internalType: "address",
+        name: '_spender',
+        type: 'address',
+        internalType: 'address',
       },
       {
-        name: "_value",
-        type: "uint256",
-        internalType: "uint256",
+        name: '_value',
+        type: 'uint256',
+        internalType: 'uint256',
       },
     ],
     outputs: [
       {
-        name: "success",
-        type: "bool",
-        internalType: "bool",
+        name: 'success',
+        type: 'bool',
+        internalType: 'bool',
       },
     ],
-    stateMutability: "nonpayable",
+    stateMutability: 'nonpayable',
   },
   {
-    type: "function",
-    name: "balanceOf",
+    type: 'function',
+    name: 'balanceOf',
     inputs: [
       {
-        name: "_owner",
-        type: "address",
-        internalType: "address",
+        name: '_owner',
+        type: 'address',
+        internalType: 'address',
       },
     ],
     outputs: [
       {
-        name: "balance",
-        type: "uint256",
-        internalType: "uint256",
+        name: 'balance',
+        type: 'uint256',
+        internalType: 'uint256',
       },
     ],
-    stateMutability: "view",
+    stateMutability: 'view',
   },
   {
-    type: "function",
-    name: "transfer",
+    type: 'function',
+    name: 'transfer',
     inputs: [
       {
-        name: "_to",
-        type: "address",
-        internalType: "address",
+        name: '_to',
+        type: 'address',
+        internalType: 'address',
       },
       {
-        name: "_value",
-        type: "uint256",
-        internalType: "uint256",
+        name: '_value',
+        type: 'uint256',
+        internalType: 'uint256',
       },
     ],
     outputs: [
       {
-        name: "success",
-        type: "bool",
-        internalType: "bool",
+        name: 'success',
+        type: 'bool',
+        internalType: 'bool',
       },
     ],
-    stateMutability: "nonpayable",
+    stateMutability: 'nonpayable',
   },
   {
-    type: "function",
-    name: "transferFrom",
+    type: 'function',
+    name: 'transferFrom',
     inputs: [
       {
-        name: "_from",
-        type: "address",
-        internalType: "address",
+        name: '_from',
+        type: 'address',
+        internalType: 'address',
       },
       {
-        name: "_to",
-        type: "address",
-        internalType: "address",
+        name: '_to',
+        type: 'address',
+        internalType: 'address',
       },
       {
-        name: "_value",
-        type: "uint256",
-        internalType: "uint256",
+        name: '_value',
+        type: 'uint256',
+        internalType: 'uint256',
       },
     ],
     outputs: [
       {
-        name: "success",
-        type: "bool",
-        internalType: "bool",
+        name: 'success',
+        type: 'bool',
+        internalType: 'bool',
       },
     ],
-    stateMutability: "nonpayable",
+    stateMutability: 'nonpayable',
   },
 ] as const;
 
