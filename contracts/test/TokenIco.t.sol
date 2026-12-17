@@ -18,14 +18,14 @@ contract TokenICOTest is Test {
         token = new SimpleToken(10);
         tokenIco = new TokenICO(token, 1 ether);
 
-        token.transfer(address(tokenIco), 2);
+        token.transfer(address(tokenIco), 2 * (10 ** 18));
         vm.stopPrank();
     }
 
     function test_Deployment() public view {
         assertEq(1 ether, tokenIco.tokenPrice());
         assertEq(owner, tokenIco.owner());
-        assertEq(2, token.balanceOf(address(tokenIco)));
+        assertEq(2 * (10 ** 18), token.balanceOf(address(tokenIco)));
     }
 
     function test_Buy() public {
@@ -36,12 +36,12 @@ contract TokenICOTest is Test {
         vm.deal(bob, 3 ether);
 
         vm.expectEmit(true, false, false, true);
-        emit Sell(bob, 1);
+        emit Sell(bob, 1 * (10 ** 18));
 
         tokenIco.buy{value: 1 ether}(1);
 
         vm.stopPrank();
-        assertEq(1, token.balanceOf(bob));
+        assertEq(1 * (10 ** 18), token.balanceOf(bob));
     }
 
     function testRevert_Buy_InsuffucientTokens() public {
@@ -85,7 +85,7 @@ contract TokenICOTest is Test {
         tokenIco.endSale();
         vm.stopPrank();
 
-        assertEq(ownerBalance + 1, token.balanceOf(owner));
+        assertEq(ownerBalance + 1 * (10 ** 18), token.balanceOf(owner));
         assertEq(ethBalance, address(owner).balance);
         assertEq(0, address(tokenIco).balance);
     }
